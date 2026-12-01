@@ -34,7 +34,7 @@ final class LineRenderer {
 	static void render(RenderLevelStageEvent event) {
 		Minecraft mc = Minecraft.getInstance();
 		Level level = mc.level;
-		if (level == null || mc.player == null) return;
+		if (level == null || mc.player == null || !ProtractorClient.holding) return;
 		SavedLine preview = ProtractorClient.preview;
 		SavedLine target = ProtractorClient.target;
 		boolean showSaved = !ProtractorClient.hidden;

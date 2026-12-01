@@ -21,7 +21,7 @@ final class MeasurementHud {
 
 	static void render(GuiGraphics gfx, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || mc.level == null) return;
+		if (mc.options.hideGui || mc.level == null || !ProtractorClient.holding) return;
 		SavedLine shown;
 		int color;
 		if (ProtractorClient.preview != null) {

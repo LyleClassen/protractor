@@ -44,6 +44,7 @@ Craft a **Protractor** from three glass panes in an arc over a tinted glass, on 
 | **Sneak + double right-click** | Clears every Line in the current dimension. |
 | Hold **Snap** (`Left Alt`) | Moves the second Anchor onto whole-block ratios (1:1, 2:1, 3:2, …). |
 | **Hide** (unbound by default) | Hides and shows saved Lines. Rebind it in Controls → Protractor. |
+| **Put the Protractor away** | Lines are shown only while the Protractor is in your main hand or off hand. Switching to anything else cancels a pending Anchor and deletes every Line in the current dimension. |
 
 ### Features
 

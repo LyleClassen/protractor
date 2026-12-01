@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BushBlock;
@@ -31,7 +32,9 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * All client state: pending Anchor, preview, Target and Hide toggle. The Protractor is driven
  * here: right-click sets an Anchor, sneak + right-click cancels a pending Anchor or deletes the
- * Target, and a quick second sneak + right-click clears every Line in the dimension.
+ * Target, and a quick second sneak + right-click clears every Line in the dimension. Nothing is
+ * drawn unless the Protractor is in the main hand or off hand, and putting it away cancels a
+ * pending Anchor and deletes every Line in the dimension.
  */
 public final class ProtractorClient {
 	private static final long DOUBLE_CLICK_MS = 400;
@@ -41,6 +44,8 @@ public final class ProtractorClient {
 	@Nullable static SavedLine preview;
 	@Nullable static SavedLine target;
 	static boolean hidden;
+	/** Whether the player held the Protractor in either hand at the end of the last tick. */
+	static boolean holding;
 	private static long lastSneakClickAt;
 	/** Whether the use key was down at the end of the last tick, to ignore held-button repeats. */
 	private static boolean useHeldLastTick;
@@ -84,8 +89,14 @@ public final class ProtractorClient {
 		preview = null;
 		target = null;
 		hidden = false;
+		holding = false;
 		lastSneakClickAt = 0;
 		dimension = null;
+	}
+
+	private static boolean isHolding(Player player) {
+		return player.getMainHandItem().is(ProtractorMod.PROTRACTOR.get())
+			|| player.getOffhandItem().is(ProtractorMod.PROTRACTOR.get());
 	}
 
 	static String dimension() {
@@ -107,13 +118,27 @@ public final class ProtractorClient {
 			target = null;
 		}
 
+		// Putting the Protractor away cancels a pending Anchor and deletes the dimension's Lines.
+		// Only the held -> not-held change does this, so logging in empty-handed keeps them.
+		boolean nowHolding = isHolding(mc.player);
+		if (holding && !nowHolding) {
+			anchor1 = null;
+			preview = null;
+			target = null;
+			lastSneakClickAt = 0;
+			STORE.clear(dimension());
+		}
+		holding = nowHolding;
+
 		while (Keys.HIDE.consumeClick()) {
 			hidden = !hidden;
 			mc.gui.setOverlayMessage(Component.translatable(hidden ? "protractor.hidden" : "protractor.shown"), false);
 		}
 
-		updatePreview(mc);
-		updateTarget(mc);
+		if (holding) {
+			updatePreview(mc);
+			updateTarget(mc);
+		}
 		useHeldLastTick = mc.options.keyUse.isDown();
 	}
 
