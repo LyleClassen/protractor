@@ -6,7 +6,7 @@ All notable changes to Protractor are recorded here. The format follows
 
 The release workflow publishes the newest `## [x.y.z]` section as the release notes.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-01
 
 ### Changed
 
