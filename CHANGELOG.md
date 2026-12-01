@@ -6,6 +6,13 @@ All notable changes to Protractor are recorded here. The format follows
 
 The release workflow publishes the newest `## [x.y.z]` section as the release notes.
 
+## [Unreleased]
+
+### Changed
+
+- Lines, the preview and the Measurement HUD show only while the Protractor is in the main hand or off hand.
+- Putting the Protractor away cancels a pending Anchor and deletes every Line in the dimension.
+
 ## [0.2.0] - 2026-11-20
 
 First public release.

@@ -51,6 +51,7 @@ Craft a **Protractor**: a glass pane on top, then pane, tinted glass, pane, then
 - **Sneak + right-click** cancels a pending Anchor, or deletes the Line you're looking at.
 - **Sneak + double right-click** clears every Line in the dimension.
 - Hold **Left Alt** to Snap to clean ratios such as 1:1, 2:1 and 3:2.
+- Lines show only while the Protractor is in your main hand or off hand. Putting it away deletes every Line in the dimension.
 
 ### Features
 
